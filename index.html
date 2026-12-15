@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keharmonian Logistics Senawang — LaguLog V2.2 (Desktop)</title>
+  <style>
+    :root {
+      --bg-dark: #070a12;
+      --panel-bg: #0e131f;
+      --card-bg: #131928;
+      --card-hover: #192134;
+      --card-border: #232c42;
+      --amber: #f59e0b;
+      --amber-light: #fbbf24;
+      --amber-glow: rgba(245, 158, 11, 0.25);
+      --green-accent: #10b981;
+      --red-accent: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      background: linear-gradient(90deg, #0b101b 0%, #111827 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--amber), #d97706);
+      color: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 4px 14px var(--amber-glow);
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .version-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber-light);
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    /* Desktop Split Workspace */
+    .desktop-workspace {
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 20px 28px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(380px, 0.95fr);
+      gap: 24px;
+      align-items: start;
+      flex: 1;
+    }
+
+    /* Left Column: Main Theater Player */
+    .left-stage {
+      position: sticky;
+      top: 82px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .player-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 Widescreen */
+      background: #000000;
+      transition: padding-top 0.3s ease;
+    }
+
+    /* Audio-Only Mode on Desktop */
+    .player-card.audio-only .video-wrapper {
+      padding-top: 190px;
+    }
+
+    .video-wrapper #yt-player,
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Audio Visualizer Cover Overlay */
+    .audio-cover-stage {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, #1b253d 0%, #0a0f1c 100%);
+      display: none;
+      align-items: center;
+      gap: 22px;
+      padding: 24px 32px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .player-card.audio-only .audio-cover-stage.visible {
+      display: flex;
+    }
+
+    .audio-thumb {
+      width: 136px;
+      height: 136px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid var(--amber);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6);
+      flex-shrink: 0;
+    }
+
+    .audio-meta-box {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .audio-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .audio-song-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+
+    .audio-song-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Equalizer Bars */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      background: #34d399;
+      border-radius: 2px;
+      animation: eqBounce 0.9s infinite ease-in-out;
+    }
+
+    .eq-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 13px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+
+    .eq-bars.paused span {
+      animation: none;
+      height: 4px;
+      opacity: 0.55;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    .placeholder-screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at center, #1b2236 0%, #080c15 100%);
+      z-index: 4;
+      cursor: pointer;
+    }
+
+    .player-card.audio-only .placeholder-screen {
+      flex-direction: row;
+      text-align: left;
+      gap: 18px;
+    }
+
+    .placeholder-play-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: #090d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      box-shadow: 0 0 28px var(--amber-glow);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .placeholder-screen:hover .placeholder-play-btn {
+      transform: scale(1.07);
+    }
+
+    .player-card.audio-only .placeholder-play-btn {
+      margin-bottom: 0;
+      width: 54px;
+      height: 54px;
+      font-size: 20px;
+    }
+
+    .placeholder-screen p {
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 420px;
+      line-height: 1.5;
+    }
+
+    /* Fallback Banner */
+    .yt-fallback-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(245, 158, 11, 0.14);
+      border-top: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 13px;
+      color: #fde68a;
+    }
+
+    .yt-fallback-bar.show {
+      display: flex;
+    }
+
+    .yt-fallback-bar a {
+      background: var(--amber);
+      color: #090d16;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    /* Now Playing Control Bar */
+    .now-playing-bar {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: #0d121d;
+      border-top: 1px solid var(--card-border);
+      flex-wrap: wrap;
+    }
+
+    .now-playing-info {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .now-playing-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auto-badge {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+    }
+
+    .now-playing-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .now-playing-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ctrl {
+      background: #1b2234;
+      color: var(--text-main);
+      border: 1px solid #2d3752;
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ctrl:hover {
+      background: #252f47;
+      border-color: #3e4c70;
+    }
+
+    .btn-ctrl:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ctrl-pause {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber-light);
+      border-color: rgba(245, 158, 11, 0.45);
+      font-weight: 800;
+      min-width: 115px;
+      text-align: center;
+    }
+
+    .btn-ctrl-pause.paused {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-ctrl-stop {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.42);
+      font-weight: 800;
+    }
+
+    .btn-ctrl-primary {
+      background: var(--amber);
+      color: #090d16;
+      border-color: var(--amber);
+      font-weight: 800;
+    }
+
+    .btn-ctrl-primary:hover {
+      background: var(--amber-light);
+    }
+
+    /* Quick Action Strip */
+    .action-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+      background: var(--panel-bg);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .btn-action:hover {
+      background: var(--card-hover);
+      border-color: #364363;
+    }
+
+    .btn-play-all {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber-light);
+    }
+
+    .btn-shuffle.active {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: #818cf8;
+      color: #c7d2fe;
+    }
+
+    .btn-audio-toggle.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #34d399;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-wa {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+
+    .shortcut-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(19, 25, 40, 0.65);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .shortcut-hint kbd {
+      background: #1e263b;
+      border: 1px solid #334061;
+      color: #e2e8f0;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    /* Right Column: Playlist Sidebar */
+    .right-playlist-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: calc(100vh - 106px);
+      position: sticky;
+      top: 82px;
+    }
+
+    .playlist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .playlist-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f1f5f9;
+    }
+
+    .track-count-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      padding: 10px 14px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--amber);
+    }
+
+    .tracklist-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .tracklist-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .tracklist-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .tracklist-scroll::-webkit-scrollbar-thumb {
+      background: #27324b;
+      border-radius: 999px;
+    }
+
+    /* Desktop Horizontal Track Card */
+    .desktop-track-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .desktop-track-card:hover {
+      background: var(--card-hover);
+      border-color: #364466;
+      transform: translateX(2px);
+    }
+
+    .desktop-track-card.active {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14) 0%, #161d2e 100%);
+      border-color: var(--amber);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.18);
+    }
+
+    .card-thumb-box {
+      position: relative;
+      width: 128px;
+      height: 74px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1a2030;
+      flex-shrink: 0;
+    }
+
+    .card-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .desktop-track-card:hover .card-thumb-box img {
+      transform: scale(1.05);
+    }
+
+    .thumb-num {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(9, 13, 22, 0.85);
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .desktop-track-card.active .thumb-num {
+      background: var(--amber);
+      color: #090d16;
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-status {
+      margin-top: 6px;
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--amber-light);
+    }
+
+    .desktop-track-card.active .card-status {
+      color: #34d399;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 14px 24px 20px;
+      border-top: 1px solid #161d2e;
+    }
+
+    .footer strong {
+      color: var(--amber);
+    }
+
+    /* Responsive Fallback jika tetingkap PC dikecilkan */
+    @media (max-width: 980px) {
+      .desktop-workspace {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .left-stage, .right-playlist-panel {
+        position: static;
+        max-height: none;
+      }
+      .action-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand-box">
+      <div class="brand-icon">🎵</div>
+      <div class="brand-text">
+        <h1>Keharmonian Logistics Senawang</h1>
+        <p>Koleksi Audio & Video Rasmi Warga Kerja Solmax Geosynthetics Asia (Senawang)</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="version-pill">LaguLog V2.2 • PC DESKTOP</span>
+    </div>
+  </header>
+
+  <!-- Main 2-Column Split Workspace -->
+  <main class="desktop-workspace">
+
+    <!-- Left Stage: Widescreen Video Player + Controls -->
+    <section class="left-stage">
+      <div class="player-card" id="stickyPlayer">
+        <div class="video-wrapper" id="videoWrapper">
+          <!-- Placeholder sebelum lagu mula / selepas Stop -->
+          <div class="placeholder-screen" id="placeholderScreen" onclick="playSong(0)">
+            <div class="placeholder-play-btn">▶</div>
+            <p id="placeholderText">Klik di sini atau pilih lagu di panel kanan. Semua 8 trek akan bersambung secara automatik.</p>
+          </div>
+
+          <!-- Paparan Khas Mod Audio Sahaja -->
+          <div class="audio-cover-stage" id="audioCoverStage">
+            <img id="audioCoverImg" class="audio-thumb" src="https://i.ytimg.com/vi/GVa7ooxwqj4/hqdefault.jpg" alt="Cover">
+            <div class="audio-meta-box">
+              <div class="audio-mode-pill">
+                <span class="eq-bars" id="eqBars"><span></span><span></span><span></span></span>
+                <span id="audioModeLabel">MOD AUDIO • JIMAT DATA (144p)</span>
+              </div>
+              <div class="audio-song-title" id="audioSongTitle">Satu Jiwa Senawang</div>
+              <div class="audio-song-desc" id="audioSongDesc">Semangat berpasukan & kerjasama harian</div>
+            </div>
+          </div>
+
+          <!-- Slot Pemain YouTube -->
+          <div id="yt-player"></div>
+        </div>
+
+        <!-- Bar Bantuan Jika Skrin Hitam / Sekatan Autoplay -->
+        <div class="yt-fallback-bar" id="ytFallbackBar">
+          <span id="ytFallbackText">Jika skrin hitam, klik ▶ pada video atau buka terus di tab baru:</span>
+          <a id="ytDirectLink" href="https://www.youtube.com/watch?v=GVa7ooxwqj4" target="_blank" rel="noopener noreferrer">Buka YouTube ↗</a>
+        </div>
+
+        <!-- Now Playing & Main Transport Controls -->
+        <div class="now-playing-bar">
+          <div class="now-playing-info">
+            <div class="now-playing-label">
+              <span id="npLabel">SEDIA DIMAINKAN</span>
+              <span class="auto-badge" id="autoBadge">AUTO-NEXT AKTIF</span>
+            </div>
+            <div class="now-playing-title" id="npTitle">Keharmonian Logistics Senawang</div>
+            <div class="now-playing-sub" id="npDesc">Pilih mana-mana daripada 8 lagu untuk mula</div>
+          </div>
+
+          <div class="player-controls">
+            <button class="btn-ctrl" onclick="playPrev()" title="Lagu Sebelumnya (←)">⏮ Sebelum</button>
+            <button class="btn-ctrl btn-ctrl-pause" id="btnPause" onclick="togglePause()" title="Pause / Sambung (Space)">⏸ Pause</button>
+            <button class="btn-ctrl btn-ctrl-stop" id="btnStop" onclick="stopPlayer()" title="Hentikan Lagu">⏹ Stop</button>
+            <button class="btn-ctrl btn-ctrl-primary" onclick="playNext()" title="Lagu Seterusnya (→)">Seterusnya ⏭</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Strip -->
+      <div class="action-bar">
+        <button class="btn-action btn-play-all" onclick="playSong(0)">
+          ▶ Main Semua (01–08)
+        </button>
+        <button class="btn-action btn-shuffle" id="btnShuffle" onclick="toggleShuffle()">
+          🔀 Rawak: OFF
+        </button>
+        <button class="btn-action btn-audio-toggle" id="btnAudioMode" onclick="toggleAudioMode()">
+          🎧 Audio Sahaja: OFF
+        </button>
+        <button class="btn-action btn-wa" onclick="shareWhatsApp()">
+          📲 Kongsi WhatsApp
+        </button>
+      </div>
+
+      <!-- Desktop Keyboard Shortcut Bar -->
+      <div class="shortcut-hint">
+        <span><strong>Pintasan Papan Kekunci PC:</strong></span>
+        <span><kbd>Space</kbd> Pause / Sambung</span>
+        <span><kbd>←</kbd> / <kbd>→</kbd> Tukar Trek</span>
+        <span><kbd>M</kbd> Mod Audio Sahaja</span>
+      </div>
+    </section>
+
+    <!-- Right Stage: Scrollable Tracklist Sidebar -->
+    <aside class="right-playlist-panel">
+      <div class="playlist-header">
+        <h2>Senarai Lagu • Team Senawang</h2>
+        <span class="track-count-badge">8 TREK</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari tajuk lagu atau tema..." oninput="renderTracklist()">
+      </div>
+
+      <div class="tracklist-scroll" id="tracklist"></div>
+    </aside>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <strong>LaguLog V2.2 (Desktop Edition)</strong> • Created by <strong>myfarline AI</strong> —
+    Dedikasi khas buat En. Ahmad, Kak Aisha, Zu'ma, Roslee, Zaidi & seluruh keluarga Logistics Solmax Senawang.
+  </footer>
+
+  <script>
+    const SONGS = [
+      {
+        id: 1,
+        tag: "TREK 01 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "Satu Jiwa Senawang",
+        desc: "Semangat berpasukan & kerjasama harian",
+        youtubeId: "GVa7ooxwqj4"
+      },
+      {
+        id: 2,
+        tag: "TREK 02 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "1 Beat 5 Soul",
+        desc: "Lima jiwa bergerak dalam satu rentak kerja",
+        youtubeId: "VtlQGzzESqM"
+      },
+      {
+        id: 3,
+        tag: "TREK 03 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "Gegar Senawang",
+        desc: "Rentak padu & semangat luar biasa warga gudang",
+        youtubeId: "IJGufr3nwxY"
+      },
+      {
+        id: 4,
+        tag: "TREK 04 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "Nadi Senawang",
+        desc: "Tulang belakang kelancaran penghantaran",
+        youtubeId: "k5yqLZX2PpU"
+      },
+      {
+        id: 5,
+        tag: "TREK 05 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "Team Paling Win",
+        desc: "Penghargaan buat kru paling pantas & mantap",
+        youtubeId: "pgKjjNr7fDA"
+      },
+      {
+        id: 6,
+        tag: "TREK 06 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "Senawang on The Map",
+        desc: "Kebanggaan operasi tapak Senawang",
+        youtubeId: "RGKJPu2WwkQ"
+      },
+      {
+        id: 7,
+        tag: "TREK 07 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "Sepakat 100%",
+        desc: "Komitmen penuh dari pagi hingga selesai tugasan",
+        youtubeId: "Tk2EpOH7j1Y"
+      },
+      {
+        id: 8,
+        tag: "TREK 08 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "Senawang Bersinar",
+        desc: "Inspirasi & pencapaian bersama",
+        youtubeId: "DKsHnUGrpQA"
+      }
+    ];
+
+    let currentIndex = -1;
+    let player = null;
+    let isPlayerReady = false;
+    let isAudioOnly = false;
+    let isShuffle = false;
+    let isPaused = false;
+    let isStopped = false;
+    let isSwitchingTrack = false;
+    let switchingGuardTimer = null;
+    let fallbackTimer = null;
+
+    function getThumbUrl(videoId) {
+      return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    }
+
+    function applyPlaybackQuality() {
+      if (!player || !isPlayerReady) return;
+      try {
+        if (isAudioOnly && typeof player.setPlaybackQuality === "function") {
+          player.setPlaybackQuality("tiny");
+        } else if (!isAudioOnly && typeof player.setPlaybackQuality === "function") {
+          player.setPlaybackQuality("default");
+        }
+      } catch (e) {}
+    }
+
+    function syncPauseButtonUI(paused) {
+      isPaused = paused;
+      const btnPause = document.getElementById("btnPause");
+      const eqBars = document.getElementById("eqBars");
+      const audioModeLabel = document.getElementById("audioModeLabel");
+
+      if (paused) {
+        btnPause.textContent = "▶ Sambung";
+        btnPause.classList.add("paused");
+        if (eqBars) eqBars.classList.add("paused");
+        if (audioModeLabel && isAudioOnly) audioModeLabel.textContent = "MOD AUDIO • DIJEDA (PAUSE)";
+      } else {
+        btnPause.textContent = "⏸ Pause";
+        btnPause.classList.remove("paused");
+        if (eqBars) eqBars.classList.remove("paused");
+        if (audioModeLabel && isAudioOnly) audioModeLabel.textContent = "MOD AUDIO • JIMAT DATA (144p)";
+      }
+    }
+
+    function togglePause() {
+      if (currentIndex < 0 || isStopped) return;
+
+      const iframe = document.querySelector("#videoWrapper iframe");
+
+      if (!isPaused) {
+        if (player && isPlayerReady && typeof player.pauseVideo === "function") {
+          player.pauseVideo();
+        } else if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*");
+        }
+        syncPauseButtonUI(true);
+        document.getElementById("npLabel").textContent = `DIJEDA • TREK 0${SONGS[currentIndex].id} / 0${SONGS.length}`;
+        renderTracklist();
+      } else {
+        if (player && isPlayerReady && typeof player.playVideo === "function") {
+          player.playVideo();
+        } else if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
+        }
+        syncPauseButtonUI(false);
+        document.getElementById("npLabel").textContent = `TREK 0${SONGS[currentIndex].id} / 0${SONGS.length}`;
+        renderTracklist();
+      }
+    }
+
+    function resetPlayerSlot() {
+      if (player && typeof player.destroy === "function") {
+        try {
+          player.destroy();
+        } catch (e) {}
+      }
+      player = null;
+      isPlayerReady = false;
+
+      const wrapper = document.getElementById("videoWrapper");
+      if (!wrapper) return;
+
+      const oldPlayerEl = wrapper.querySelector("#yt-player, iframe");
+      if (oldPlayerEl) {
+        oldPlayerEl.remove();
+      }
+
+      const freshSlot = document.createElement("div");
+      freshSlot.id = "yt-player";
+      wrapper.appendChild(freshSlot);
+    }
+
+    function stopPlayer() {
+      clearTimeout(fallbackTimer);
+      clearTimeout(switchingGuardTimer);
+      isSwitchingTrack = false;
+      isStopped = true;
+      syncPauseButtonUI(false);
+
+      resetPlayerSlot();
+
+      currentIndex = -1;
+      document.getElementById("npLabel").textContent = "DIHENTIKAN (STOP)";
+      document.getElementById("npTitle").textContent = "Keharmonian Logistics Senawang";
+      document.getElementById("npDesc").textContent = "Pilih mana-mana daripada 8 lagu untuk mula";
+      document.getElementById("ytFallbackBar").classList.remove("show");
+      document.getElementById("audioCoverStage").classList.remove("visible");
+
+      const placeholder = document.getElementById("placeholderScreen");
+      const placeholderText = document.getElementById("placeholderText");
+      if (placeholder) {
+        if (placeholderText) {
+          placeholderText.textContent = "Lagu dihentikan. Klik di sini atau pilih lagu di panel kanan untuk mula semula.";
+        }
+        placeholder.style.display = "flex";
+      }
+
+      renderTracklist();
+    }
+
+    function toggleShuffle() {
+      isShuffle = !isShuffle;
+      const btn = document.getElementById("btnShuffle");
+      const autoBadge = document.getElementById("autoBadge");
+      if (isShuffle) {
+        btn.classList.add("active");
+        btn.textContent = "🔀 Rawak: ON";
+        autoBadge.textContent = "AUTO-SHUFFLE AKTIF";
+      } else {
+        btn.classList.remove("active");
+        btn.textContent = "🔀 Rawak: OFF";
+        autoBadge.textContent = "AUTO-NEXT AKTIF";
+      }
+    }
+
+    function toggleAudioMode() {
+      isAudioOnly = !isAudioOnly;
+      const stickyPlayer = document.getElementById("stickyPlayer");
+      const btn = document.getElementById("btnAudioMode");
+      const coverStage = document.getElementById("audioCoverStage");
+
+      if (isAudioOnly) {
+        stickyPlayer.classList.add("audio-only");
+        btn.classList.add("active");
+        btn.textContent = "🎧 Audio Sahaja: ON";
+        if (currentIndex >= 0 && !isStopped) {
+          coverStage.classList.add("visible");
+        }
+      } else {
+        stickyPlayer.classList.remove("audio-only");
+        btn.classList.remove("active");
+        btn.textContent = "🎧 Audio Sahaja: OFF";
+        coverStage.classList.remove("visible");
+      }
+
+      applyPlaybackQuality();
+      renderTracklist();
+    }
+
+    function renderTracklist() {
+      const listEl = document.getElementById("tracklist");
+      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      listEl.innerHTML = "";
+
+      SONGS.forEach((song, index) => {
+        if (query && !song.title.toLowerCase().includes(query) && !song.desc.toLowerCase().includes(query)) {
+          return;
+        }
+
+        const isActive = index === currentIndex && !isStopped;
+        const card = document.createElement("div");
+        card.className = "desktop-track-card" + (isActive ? " active" : "");
+        card.id = `track-card-${index}`;
+        card.onclick = () => playSong(index);
+
+        const idleLabel = isAudioOnly ? "🎧 Klik untuk Dengar" : "▶ Klik untuk Tonton";
+        const activeLabel = isPaused
+          ? "⏸ Sedang Dijeda"
+          : (isAudioOnly ? "🎧 Sedang Dimainkan (Audio)" : "▶ Sedang Dimainkan");
+
+        card.innerHTML = `
+          <div class="card-thumb-box">
+            <img src="${getThumbUrl(song.youtubeId)}" alt="${song.title}" loading="lazy">
+            <span class="thumb-num">0${song.id}</span>
+          </div>
+          <div class="card-info">
+            <div class="card-title">${song.title}</div>
+            <div class="card-desc">${song.desc}</div>
+            <div class="card-status">${isActive ? activeLabel : idleLabel}</div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function updateNowPlayingUI(index) {
+      const song = SONGS[index];
+      document.getElementById("npLabel").textContent = `TREK 0${song.id} / 0${SONGS.length}`;
+      document.getElementById("npTitle").textContent = song.title;
+      document.getElementById("npDesc").textContent = song.desc;
+
+      document.getElementById("audioCoverImg").src = getThumbUrl(song.youtubeId);
+      document.getElementById("audioSongTitle").textContent = song.title;
+      document.getElementById("audioSongDesc").textContent = song.desc;
+
+      const directLink = document.getElementById("ytDirectLink");
+      directLink.href = `https://www.youtube.com/watch?v=${song.youtubeId}`;
+
+      const coverStage = document.getElementById("audioCoverStage");
+      if (isAudioOnly) {
+        coverStage.classList.add("visible");
+      } else {
+        coverStage.classList.remove("visible");
+      }
+
+      renderTracklist();
+
+      const activeCard = document.getElementById(`track-card-${index}`);
+      if (activeCard) {
+        activeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function startFallbackTimer() {
+      clearTimeout(fallbackTimer);
+      const fallbackBar = document.getElementById("ytFallbackBar");
+      fallbackBar.classList.remove("show");
+
+      fallbackTimer = setTimeout(() => {
+        fallbackBar.classList.add("show");
+      }, 4500);
+    }
+
+    function loadDirectIframeFallback(videoId, title) {
+      resetPlayerSlot();
+      const targetSlot = document.getElementById("yt-player");
+      if (targetSlot) {
+        targetSlot.outerHTML = `
+          <iframe id="yt-player"
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&enablejsapi=1"
+            title="${title}"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        `;
+      }
+      document.getElementById("ytFallbackBar").classList.add("show");
+    }
+
+    function getNextTrackIndex() {
+      if (!isShuffle || SONGS.length <= 1) {
+        return (currentIndex + 1) % SONGS.length;
+      }
+      let nextIdx = currentIndex;
+      while (nextIdx === currentIndex) {
+        nextIdx = Math.floor(Math.random() * SONGS.length);
+      }
+      return nextIdx;
+    }
+
+    function createYouTubePlayer(song) {
+      resetPlayerSlot();
+      player = new YT.Player("yt-player", {
+        height: "100%",
+        width: "100%",
+        videoId: song.youtubeId,
+        host: "https://www.youtube.com",
+        playerVars: {
+          autoplay: 1,
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          enablejsapi: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: function (event) {
+            isPlayerReady = true;
+            applyPlaybackQuality();
+            if (typeof event.target.unMute === "function") {
+              event.target.unMute();
+            }
+            if (typeof event.target.setVolume === "function") {
+              event.target.setVolume(100);
+            }
+            event.target.playVideo();
+          },
+          onStateChange: function (event) {
+            if (isStopped) return;
+            if (event.data === YT.PlayerState.PLAYING) {
+              isSwitchingTrack = false;
+              clearTimeout(switchingGuardTimer);
+              clearTimeout(fallbackTimer);
+              document.getElementById("ytFallbackBar").classList.remove("show");
+              syncPauseButtonUI(false);
+              if (currentIndex >= 0) {
+                document.getElementById("npLabel").textContent = `TREK 0${SONGS[currentIndex].id} / 0${SONGS.length}`;
+              }
+              if (typeof event.target.unMute === "function") {
+                event.target.unMute();
+              }
+              applyPlaybackQuality();
+              renderTracklist();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              if (isSwitchingTrack) return;
+              syncPauseButtonUI(true);
+              if (currentIndex >= 0) {
+                document.getElementById("npLabel").textContent = `DIJEDA • TREK 0${SONGS[currentIndex].id} / 0${SONGS.length}`;
+              }
+              renderTracklist();
+            } else if (event.data === YT.PlayerState.ENDED) {
+              if (isSwitchingTrack) return;
+              playSong(getNextTrackIndex());
+            }
+          },
+          onError: function (event) {
+            isSwitchingTrack = false;
+            clearTimeout(switchingGuardTimer);
+            const fallbackText = document.getElementById("ytFallbackText");
+            if (event && (event.data === 101 || event.data === 150)) {
+              fallbackText.textContent = "Video ini dihadkan oleh YouTube untuk embed. Buka di YouTube:";
+            } else {
+              fallbackText.textContent = "Ralat memuatkan video. Cuba buka terus di YouTube:";
+            }
+            document.getElementById("ytFallbackBar").classList.add("show");
+          }
+        }
+      });
+    }
+
+    function playSong(index) {
+      if (index < 0 || index >= SONGS.length) return;
+
+      const wasStopped = isStopped;
+      isStopped = false;
+
+      isSwitchingTrack = true;
+      clearTimeout(switchingGuardTimer);
+      switchingGuardTimer = setTimeout(() => {
+        isSwitchingTrack = false;
+      }, 2500);
+
+      syncPauseButtonUI(false);
+
+      const placeholder = document.getElementById("placeholderScreen");
+      if (placeholder) {
+        placeholder.style.display = "none";
+      }
+
+      currentIndex = index;
+      const song = SONGS[index];
+      updateNowPlayingUI(index);
+      startFallbackTimer();
+
+      if (typeof YT !== "undefined" && typeof YT.Player === "function") {
+        if (wasStopped || !player) {
+          createYouTubePlayer(song);
+        } else if (isPlayerReady && typeof player.loadVideoById === "function") {
+          player.loadVideoById({
+            videoId: song.youtubeId,
+            suggestedQuality: isAudioOnly ? "tiny" : "default"
+          });
+          if (typeof player.unMute === "function") player.unMute();
+          if (typeof player.playVideo === "function") player.playVideo();
+        } else {
+          createYouTubePlayer(song);
+        }
+      } else {
+        loadDirectIframeFallback(song.youtubeId, song.title);
+      }
+    }
+
+    function playPrev() {
+      if (currentIndex <= 0) {
+        playSong(SONGS.length - 1);
+      } else {
+        playSong(currentIndex - 1);
+      }
+    }
+
+    function playNext() {
+      playSong(getNextTrackIndex());
+    }
+
+    function shareWhatsApp() {
+      const currentUrl = window.location.href;
+      const songText = currentIndex >= 0 ? `\nSedang dengar: *${SONGS[currentIndex].title}*` : "";
+      const message = `🎵 *KEHARMONIAN LOGISTICS SENAWANG (PC)* 🎵\nJom layan koleksi 8 lagu khas untuk warga kerja Logistics Senawang!${songText}\n\nBuka di sini:\n${currentUrl}`;
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    // Keyboard Shortcuts untuk PC
+    document.addEventListener("keydown", function (e) {
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        if (currentIndex < 0 || isStopped) {
+          playSong(0);
+        } else {
+          togglePause();
+        }
+      } else if (e.code === "ArrowRight") {
+        e.preventDefault();
+        playNext();
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        playPrev();
+      } else if (e.key === "m" || e.key === "M") {
+        toggleAudioMode();
+      }
+    });
+
+    (function loadYTScript() {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      const firstScriptTag = document.getElementsByTagName("script")[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    })();
+
+    renderTracklist();
+  </script>
+</body>
+</html>
