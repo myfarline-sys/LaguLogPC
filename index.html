@@ -673,13 +673,15 @@
     }
 
     .card-title {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       color: #ffffff;
+      line-height: 1.3;
       margin-bottom: 3px;
-      white-space: nowrap;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .card-desc {
@@ -759,19 +761,19 @@
           <!-- Placeholder sebelum lagu mula / selepas Stop -->
           <div class="placeholder-screen" id="placeholderScreen" onclick="playSong(0)">
             <div class="placeholder-play-btn">▶</div>
-            <p id="placeholderText">Klik di sini atau pilih lagu di panel kanan. Semua 8 trek akan bersambung secara automatik.</p>
+            <p id="placeholderText">Klik di sini atau pilih lagu di panel kanan. Semua 9 trek akan bersambung secara automatik.</p>
           </div>
 
           <!-- Paparan Khas Mod Audio Sahaja -->
           <div class="audio-cover-stage" id="audioCoverStage">
-            <img id="audioCoverImg" class="audio-thumb" src="https://i.ytimg.com/vi/GVa7ooxwqj4/hqdefault.jpg" alt="Cover">
+            <img id="audioCoverImg" class="audio-thumb" src="https://i.ytimg.com/vi/RZuJ9Oyx1Yg/hqdefault.jpg" alt="Cover">
             <div class="audio-meta-box">
               <div class="audio-mode-pill">
                 <span class="eq-bars" id="eqBars"><span></span><span></span><span></span></span>
                 <span id="audioModeLabel">MOD AUDIO • JIMAT DATA (144p)</span>
               </div>
-              <div class="audio-song-title" id="audioSongTitle">Satu Jiwa Senawang</div>
-              <div class="audio-song-desc" id="audioSongDesc">Semangat berpasukan & kerjasama harian</div>
+              <div class="audio-song-title" id="audioSongTitle">Selamat Datang 2027 untuk Team Logistics Senawang</div>
+              <div class="audio-song-desc" id="audioSongDesc">Azam baharu, doa keberkatan & langkah gemilang Team Logistics Senawang</div>
             </div>
           </div>
 
@@ -782,7 +784,7 @@
         <!-- Bar Bantuan Jika Skrin Hitam / Sekatan Autoplay -->
         <div class="yt-fallback-bar" id="ytFallbackBar">
           <span id="ytFallbackText">Jika skrin hitam, klik ▶ pada video atau buka terus di tab baru:</span>
-          <a id="ytDirectLink" href="https://www.youtube.com/watch?v=GVa7ooxwqj4" target="_blank" rel="noopener noreferrer">Buka YouTube ↗</a>
+          <a id="ytDirectLink" href="https://www.youtube.com/watch?v=RZuJ9Oyx1Yg" target="_blank" rel="noopener noreferrer">Buka YouTube ↗</a>
         </div>
 
         <!-- Now Playing & Main Transport Controls -->
@@ -793,7 +795,7 @@
               <span class="auto-badge" id="autoBadge">AUTO-NEXT AKTIF</span>
             </div>
             <div class="now-playing-title" id="npTitle">Keharmonian Logistics Senawang</div>
-            <div class="now-playing-sub" id="npDesc">Pilih mana-mana daripada 8 lagu untuk mula</div>
+            <div class="now-playing-sub" id="npDesc">Pilih mana-mana daripada 9 lagu untuk mula</div>
           </div>
 
           <div class="player-controls">
@@ -808,7 +810,7 @@
       <!-- Quick Action Strip -->
       <div class="action-bar">
         <button class="btn-action btn-play-all" onclick="playSong(0)">
-          ▶ Main Semua (01–08)
+          ▶ Main Semua (01–09)
         </button>
         <button class="btn-action btn-shuffle" id="btnShuffle" onclick="toggleShuffle()">
           🔀 Rawak: OFF
@@ -834,7 +836,7 @@
     <aside class="right-playlist-panel">
       <div class="playlist-header">
         <h2>Senarai Lagu • Team Senawang</h2>
-        <span class="track-count-badge">8 TREK</span>
+        <span class="track-count-badge">9 TREK</span>
       </div>
 
       <div class="search-box">
@@ -857,55 +859,62 @@
       {
         id: 1,
         tag: "TREK 01 • KEHARMONIAN LOGISTICS SENAWANG",
+        title: "Selamat Datang 2027 untuk Team Logistics Senawang",
+        desc: "Azam baharu, doa keberkatan & langkah gemilang Team Logistics Senawang",
+        youtubeId: "RZuJ9Oyx1Yg"
+      },
+      {
+        id: 2,
+        tag: "TREK 02 • KEHARMONIAN LOGISTICS SENAWANG",
         title: "Satu Jiwa Senawang",
         desc: "Semangat berpasukan & kerjasama harian",
         youtubeId: "GVa7ooxwqj4"
       },
       {
-        id: 2,
-        tag: "TREK 02 • KEHARMONIAN LOGISTICS SENAWANG",
+        id: 3,
+        tag: "TREK 03 • KEHARMONIAN LOGISTICS SENAWANG",
         title: "1 Beat 5 Soul",
         desc: "Lima jiwa bergerak dalam satu rentak kerja",
         youtubeId: "VtlQGzzESqM"
       },
       {
-        id: 3,
-        tag: "TREK 03 • KEHARMONIAN LOGISTICS SENAWANG",
+        id: 4,
+        tag: "TREK 04 • KEHARMONIAN LOGISTICS SENAWANG",
         title: "Gegar Senawang",
         desc: "Rentak padu & semangat luar biasa warga gudang",
         youtubeId: "IJGufr3nwxY"
       },
       {
-        id: 4,
-        tag: "TREK 04 • KEHARMONIAN LOGISTICS SENAWANG",
+        id: 5,
+        tag: "TREK 05 • KEHARMONIAN LOGISTICS SENAWANG",
         title: "Nadi Senawang",
         desc: "Tulang belakang kelancaran penghantaran",
         youtubeId: "k5yqLZX2PpU"
       },
       {
-        id: 5,
-        tag: "TREK 05 • KEHARMONIAN LOGISTICS SENAWANG",
+        id: 6,
+        tag: "TREK 06 • KEHARMONIAN LOGISTICS SENAWANG",
         title: "Team Paling Win",
         desc: "Penghargaan buat kru paling pantas & mantap",
         youtubeId: "pgKjjNr7fDA"
       },
       {
-        id: 6,
-        tag: "TREK 06 • KEHARMONIAN LOGISTICS SENAWANG",
+        id: 7,
+        tag: "TREK 07 • KEHARMONIAN LOGISTICS SENAWANG",
         title: "Senawang on The Map",
         desc: "Kebanggaan operasi tapak Senawang",
         youtubeId: "RGKJPu2WwkQ"
       },
       {
-        id: 7,
-        tag: "TREK 07 • KEHARMONIAN LOGISTICS SENAWANG",
+        id: 8,
+        tag: "TREK 08 • KEHARMONIAN LOGISTICS SENAWANG",
         title: "Sepakat 100%",
         desc: "Komitmen penuh dari pagi hingga selesai tugasan",
         youtubeId: "Tk2EpOH7j1Y"
       },
       {
-        id: 8,
-        tag: "TREK 08 • KEHARMONIAN LOGISTICS SENAWANG",
+        id: 9,
+        tag: "TREK 09 • KEHARMONIAN LOGISTICS SENAWANG",
         title: "Senawang Bersinar",
         desc: "Inspirasi & pencapaian bersama",
         youtubeId: "DKsHnUGrpQA"
@@ -922,6 +931,10 @@
     let isSwitchingTrack = false;
     let switchingGuardTimer = null;
     let fallbackTimer = null;
+
+    function pad2(num) {
+      return String(num).padStart(2, "0");
+    }
 
     function getThumbUrl(videoId) {
       return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
@@ -969,7 +982,7 @@
           iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "pauseVideo", args: [] }), "*");
         }
         syncPauseButtonUI(true);
-        document.getElementById("npLabel").textContent = `DIJEDA • TREK 0${SONGS[currentIndex].id} / 0${SONGS.length}`;
+        document.getElementById("npLabel").textContent = `DIJEDA • TREK ${pad2(SONGS[currentIndex].id)} / ${pad2(SONGS.length)}`;
         renderTracklist();
       } else {
         if (player && isPlayerReady && typeof player.playVideo === "function") {
@@ -978,7 +991,7 @@
           iframe.contentWindow.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
         }
         syncPauseButtonUI(false);
-        document.getElementById("npLabel").textContent = `TREK 0${SONGS[currentIndex].id} / 0${SONGS.length}`;
+        document.getElementById("npLabel").textContent = `TREK ${pad2(SONGS[currentIndex].id)} / ${pad2(SONGS.length)}`;
         renderTracklist();
       }
     }
@@ -1017,7 +1030,7 @@
       currentIndex = -1;
       document.getElementById("npLabel").textContent = "DIHENTIKAN (STOP)";
       document.getElementById("npTitle").textContent = "Keharmonian Logistics Senawang";
-      document.getElementById("npDesc").textContent = "Pilih mana-mana daripada 8 lagu untuk mula";
+      document.getElementById("npDesc").textContent = `Pilih mana-mana daripada ${SONGS.length} lagu untuk mula`;
       document.getElementById("ytFallbackBar").classList.remove("show");
       document.getElementById("audioCoverStage").classList.remove("visible");
 
@@ -1096,7 +1109,7 @@
         card.innerHTML = `
           <div class="card-thumb-box">
             <img src="${getThumbUrl(song.youtubeId)}" alt="${song.title}" loading="lazy">
-            <span class="thumb-num">0${song.id}</span>
+            <span class="thumb-num">${pad2(song.id)}</span>
           </div>
           <div class="card-info">
             <div class="card-title">${song.title}</div>
@@ -1110,7 +1123,7 @@
 
     function updateNowPlayingUI(index) {
       const song = SONGS[index];
-      document.getElementById("npLabel").textContent = `TREK 0${song.id} / 0${SONGS.length}`;
+      document.getElementById("npLabel").textContent = `TREK ${pad2(song.id)} / ${pad2(SONGS.length)}`;
       document.getElementById("npTitle").textContent = song.title;
       document.getElementById("npDesc").textContent = song.desc;
 
@@ -1209,7 +1222,7 @@
               document.getElementById("ytFallbackBar").classList.remove("show");
               syncPauseButtonUI(false);
               if (currentIndex >= 0) {
-                document.getElementById("npLabel").textContent = `TREK 0${SONGS[currentIndex].id} / 0${SONGS.length}`;
+                document.getElementById("npLabel").textContent = `TREK ${pad2(SONGS[currentIndex].id)} / ${pad2(SONGS.length)}`;
               }
               if (typeof event.target.unMute === "function") {
                 event.target.unMute();
@@ -1220,7 +1233,7 @@
               if (isSwitchingTrack) return;
               syncPauseButtonUI(true);
               if (currentIndex >= 0) {
-                document.getElementById("npLabel").textContent = `DIJEDA • TREK 0${SONGS[currentIndex].id} / 0${SONGS.length}`;
+                document.getElementById("npLabel").textContent = `DIJEDA • TREK ${pad2(SONGS[currentIndex].id)} / ${pad2(SONGS.length)}`;
               }
               renderTracklist();
             } else if (event.data === YT.PlayerState.ENDED) {
@@ -1300,7 +1313,7 @@
     function shareWhatsApp() {
       const currentUrl = window.location.href;
       const songText = currentIndex >= 0 ? `\nSedang dengar: *${SONGS[currentIndex].title}*` : "";
-      const message = `🎵 *KEHARMONIAN LOGISTICS SENAWANG (PC)* 🎵\nJom layan koleksi 8 lagu khas untuk warga kerja Logistics Senawang!${songText}\n\nBuka di sini:\n${currentUrl}`;
+      const message = `🎵 *KEHARMONIAN LOGISTICS SENAWANG (PC)* 🎵\nJom layan koleksi ${SONGS.length} lagu khas untuk warga kerja Logistics Senawang!${songText}\n\nBuka di sini:\n${currentUrl}`;
       const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank");
     }
